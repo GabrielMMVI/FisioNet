@@ -51,7 +51,7 @@
                               Padding="20,40,20,0" 
                               ColumnDefinitions="Auto, *, Auto">
                             <Label Grid.Column="0"
-                                   Text="FISIOLINK"
+                                   Text="FLEXPHYSIO"
                                    FontAttributes="Bold"
                                    FontSize="16"
                                    TextColor="White"

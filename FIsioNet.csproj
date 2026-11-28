@@ -31,7 +31,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>FisioNet</ApplicationTitle>
+		<ApplicationTitle>FlexPhysio</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.fisionet.app</ApplicationId>

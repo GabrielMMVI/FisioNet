@@ -6,7 +6,7 @@
     xmlns:local="clr-namespace:FIsioNet"
     xmlns:views="clr-namespace:FIsioNet.Views"
     FlyoutBehavior="Disabled"
-    Title="FIsioNet">
+    Title="FlexPhysio">
     
     <ShellContent
         Title="LoginPage"

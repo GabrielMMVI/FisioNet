@@ -10,7 +10,7 @@
         <!-- CONTEÚDO PRINCIPAL -->
         <ScrollView Grid.Row="0" VerticalOptions="Center">
             <VerticalStackLayout Padding="40,20,40,20">
-                <Label Text="FisioNet" FontSize="42" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Black" Margin="0,0,0,35" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="FlexPhysio" FontSize="42" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Black" Margin="0,0,0,35" SemanticProperties.HeadingLevel="Level1" />
 
                 <!-- Formulário -->
                 <VerticalStackLayout Spacing="12">
