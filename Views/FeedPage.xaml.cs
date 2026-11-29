@@ -42,15 +42,15 @@ public partial class FeedPage : ContentPage
 
     private async void BtnProfilePage_Clicked(object? sender, SwipedEventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ProfilePage));
+        await Shell.Current.GoToAsync($"//{nameof(ProfilePage)}", false);
     }
 
     private async void BtnPostPage_Clicked(object? sender, SwipedEventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(PostPage));
+        await Shell.Current.GoToAsync($"//{nameof(PostPage)}", false);
     }
     private async void OnSwipeToCursos(object? sender, SwipedEventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(CursosPage));
+        await Shell.Current.GoToAsync($"//{nameof(CursosPage)}", false);
     }
 }

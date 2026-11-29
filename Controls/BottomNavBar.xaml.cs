@@ -4,7 +4,7 @@ namespace FIsioNet.Controls;
 
 public partial class BottomNavBar : ContentView
 {
-    // Aba -> rota registrada no AppShell
+    // Aba -> rota definida no TabBar do AppShell.xaml
     private static readonly Dictionary<string, string> Rotas = new()
     {
         ["Feed"] = nameof(FeedPage),
@@ -24,8 +24,6 @@ public partial class BottomNavBar : ContentView
         get => (string)GetValue(AbaAtualProperty);
         set => SetValue(AbaAtualProperty, value);
     }
-
-    private static bool _navegando;
 
     public BottomNavBar()
     {
@@ -55,41 +53,9 @@ public partial class BottomNavBar : ContentView
 
     private async void Tab_Tapped(object? sender, TappedEventArgs e)
     {
-        if (e.Parameter is not string aba || aba == AbaAtual || _navegando) return;
+        if (e.Parameter is not string aba || aba == AbaAtual) return;
         if (!Rotas.TryGetValue(aba, out var rota)) return;
 
-        _navegando = true;
-        try
-        {
-            var nav = Shell.Current.Navigation;
-            var paginaAnterior = nav.NavigationStack.LastOrDefault();
-
-            // 1) Abre a nova aba (sem animação, para parecer troca de aba)
-            await Shell.Current.GoToAsync(rota, false);
-
-            // 2) Remove a aba anterior da pilha, para não acumular telas a cada toque.
-            //    (Não usamos "../rota" porque o Shell do MAUI dá erro com rota relativa.)
-            if (paginaAnterior is not null
-                && EhPaginaDeAba(paginaAnterior)
-                && nav.NavigationStack.Contains(paginaAnterior)
-                && nav.NavigationStack.LastOrDefault() != paginaAnterior)
-            {
-                nav.RemovePage(paginaAnterior);
-            }
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"[BottomNavBar] Erro ao navegar para {rota}: {ex}");
-            if (Shell.Current?.CurrentPage is Page pagina)
-                await pagina.DisplayAlertAsync("Erro de navegação", ex.Message, "OK");
-        }
-        finally
-        {
-            _navegando = false;
-        }
+        await NavegacaoAbas.IrParaAsync(rota);
     }
-
-    // Só removemos telas que são abas — nunca o Login (MainPage) nem o Cadastro.
-    private static bool EhPaginaDeAba(Page p) =>
-        p is FeedPage or CursosPage or PostPage or SimuladosPage or ProfilePage or AvisosPage;
 }

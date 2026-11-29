@@ -193,24 +193,24 @@ public partial class SimuladosPage : ContentPage
 
     //// ---------- Barra de navegação inferior ----------
     //public async void BtnFeedPage_Clicked(object? sender, EventArgs e)
-    //    => await Shell.Current.GoToAsync(nameof(FeedPage));
+    //    => await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
 
     //public async void BtnCursosPage_Clicked(object? sender, EventArgs e)
-    //    => await Shell.Current.GoToAsync(nameof(CursosPage));
+    //    => await Shell.Current.GoToAsync($"//{nameof(CursosPage)}", false);
 
     //public async void BtnPostPage_Clicked(object? sender, EventArgs e)
-    //    => await Shell.Current.GoToAsync(nameof(PostPage));
+    //    => await Shell.Current.GoToAsync($"//{nameof(PostPage)}", false);
 
     //public async void BtnProfilePage_Clicked(object? sender, EventArgs e)
-    //    => await Shell.Current.GoToAsync(nameof(ProfilePage));
+    //    => await Shell.Current.GoToAsync($"//{nameof(ProfilePage)}", false);
 
     private async void OnSwipeToPublicar(object sender, SwipedEventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(PostPage));
+        await Shell.Current.GoToAsync($"//{nameof(PostPage)}", false);
     }
 
     private async void OnSwipeToPerfil(object sender, SwipedEventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ProfilePage));
+        await Shell.Current.GoToAsync($"//{nameof(ProfilePage)}", false);
     }
 }

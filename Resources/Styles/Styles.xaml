@@ -414,6 +414,8 @@
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource OffBlack}}" />
         <!-- Navegação 100% manual (botões + swipe): remove a barra de título nativa do Shell em todas as páginas -->
         <Setter Property="Shell.NavBarIsVisible" Value="False" />
+        <!-- A barra inferior é o Controls/BottomNavBar; a TabBar nativa do Shell fica oculta -->
+        <Setter Property="Shell.TabBarIsVisible" Value="False" />
     </Style>
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
