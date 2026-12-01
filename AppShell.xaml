@@ -6,11 +6,39 @@
     xmlns:local="clr-namespace:FIsioNet"
     xmlns:views="clr-namespace:FIsioNet.Views"
     FlyoutBehavior="Disabled"
-    Title="FIsioNet">
+    Title="FlexPhysio">
     
     <ShellContent
         Title="LoginPage"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
+
+    <!--
+        Abas do app. Cada página é criada uma única vez e reaproveitada, por isso a troca é rápida.
+        A barra nativa fica oculta: quem aparece é o Controls/BottomNavBar.
+        Para navegar até uma aba use rota absoluta: GoToAsync("//FeedPage")
+    -->
+    <TabBar Shell.TabBarIsVisible="False">
+        <ShellContent
+            Title="Feed"
+            ContentTemplate="{DataTemplate views:FeedPage}"
+            Route="FeedPage" />
+        <ShellContent
+            Title="Cursos"
+            ContentTemplate="{DataTemplate views:CursosPage}"
+            Route="CursosPage" />
+        <ShellContent
+            Title="Post"
+            ContentTemplate="{DataTemplate views:PostPage}"
+            Route="PostPage" />
+        <ShellContent
+            Title="Simulados"
+            ContentTemplate="{DataTemplate views:SimuladosPage}"
+            Route="SimuladosPage" />
+        <ShellContent
+            Title="Profile"
+            ContentTemplate="{DataTemplate views:ProfilePage}"
+            Route="ProfilePage" />
+    </TabBar>
 
 </Shell>

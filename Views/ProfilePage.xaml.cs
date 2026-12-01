@@ -9,13 +9,13 @@ public partial class ProfilePage : ContentPage
 
 	public async void BtnVoltar_Clicked(object sender, EventArgs e)
 	{
-		await Shell.Current.GoToAsync(nameof(FeedPage));
+		await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
     }
 
     // Rodapé (barra de navegação inferior)
     public async void BtnFeedPage_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(FeedPage));
+        await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
     }
 
     public async void BtnEmBreve_Clicked(object sender, EventArgs e)
@@ -25,7 +25,7 @@ public partial class ProfilePage : ContentPage
 
     public async void BtnPostPage_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(PostPage));
+        await Shell.Current.GoToAsync($"//{nameof(PostPage)}", false);
     }
 
     public async void BtnAvisosPage_Clicked(object sender, EventArgs e)
@@ -33,8 +33,8 @@ public partial class ProfilePage : ContentPage
         await Shell.Current.GoToAsync(nameof(AvisosPage));
     }
 
-    public void BtnProfilePage_Clicked(object sender, EventArgs e)
+    private async void OnSwipeToSimulados(object sender, SwipedEventArgs e)
     {
-        // Já estamos no Perfil, nada a fazer.
+        await Shell.Current.GoToAsync($"//{nameof(SimuladosPage)}", false);
     }
 }

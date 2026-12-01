@@ -9,7 +9,7 @@ public partial class PostPage : ContentPage
 
     public async void BtnVoltar_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(FeedPage));
+        await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
     }
 
     private async void BtnSubstituir_Clicked(object sender, EventArgs e)
@@ -45,7 +45,18 @@ public partial class PostPage : ContentPage
     private async void BtnPublicar_Clicked(object sender, EventArgs e)
     {
         await DisplayAlert("FisioNet", "Caso clínico publicado com sucesso!", "OK");
-        await Shell.Current.GoToAsync(nameof(FeedPage));
+        LimparFormulario();
+        await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
+    }
+
+    // A página é reaproveitada entre as trocas de aba, então o formulário precisa ser limpo após publicar.
+    private void LimparFormulario()
+    {
+        editorHistoria.Text = string.Empty;
+        editorIntervencao.Text = string.Empty;
+        editorResultados.Text = string.Empty;
+        switchAnonimizacao.IsToggled = false;
+        checkboxEtica.IsChecked = false;
     }
 
     public void BtnPostPage_Clicked(object sender, EventArgs e)
@@ -55,12 +66,12 @@ public partial class PostPage : ContentPage
 
     public async void BtnProfilePage_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ProfilePage));
+        await Shell.Current.GoToAsync($"//{nameof(ProfilePage)}", false);
     }
 
     public async void BtnFeedPage_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(FeedPage));
+        await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
     }
 
     public async void BtnEmBreve_Clicked(object sender, EventArgs e)
@@ -72,4 +83,15 @@ public partial class PostPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(AvisosPage));
     }
+
+    private async void OnSwipeToCursos(object sender, SwipedEventArgs e)
+    {
+        await Shell.Current.GoToAsync($"//{nameof(CursosPage)}", false);
+    }
+
+    private async void OnSwipeToSimulados(object sender, SwipedEventArgs e)
+    {
+        await Shell.Current.GoToAsync($"//{nameof(SimuladosPage)}", false);
+    }
+
 }

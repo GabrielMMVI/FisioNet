@@ -180,17 +180,27 @@ public partial class CursosPage : ContentPage
 
     // ---------- Barra de navegação inferior ----------
     public async void BtnFeedPage_Clicked(object? sender, EventArgs e)
-        => await Shell.Current.GoToAsync(nameof(FeedPage));
+        => await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
 
     public async void BtnPostPage_Clicked(object? sender, EventArgs e)
-        => await Shell.Current.GoToAsync(nameof(PostPage));
+        => await Shell.Current.GoToAsync($"//{nameof(PostPage)}", false);
 
     public async void BtnProfilePage_Clicked(object? sender, EventArgs e)
-        => await Shell.Current.GoToAsync(nameof(ProfilePage));
+        => await Shell.Current.GoToAsync($"//{nameof(ProfilePage)}", false);
 
     public async void BtnSimuladosPage_Clicked(object? sender, EventArgs e)
-        => await Shell.Current.GoToAsync(nameof(SimuladosPage));
+        => await Shell.Current.GoToAsync($"//{nameof(SimuladosPage)}", false);
 
     public async void BtnEmBreve_Clicked(object? sender, EventArgs e)
         => await DisplayAlert("FisioNet", "Em breve.", "OK");
+
+    private async void OnSwipeToFeed(object? sender, SwipedEventArgs e)
+    {
+        await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
+    }
+
+    private async void OnSwipeToPublicar(object? sender, SwipedEventArgs e)
+    {
+        await Shell.Current.GoToAsync($"//{nameof(PostPage)}", false);
+    }
 }

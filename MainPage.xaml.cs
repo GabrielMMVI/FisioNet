@@ -20,7 +20,7 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        await Shell.Current.GoToAsync(nameof(FeedPage));
+        await Shell.Current.GoToAsync($"//{nameof(FeedPage)}", false);
     }
 
     private async void OnCadastrarTapped(object sender, TappedEventArgs e)

@@ -20,6 +20,11 @@
 
     <!-- Conteúdo rolável (*) + barra inferior fixa (Auto) -->
     <Grid RowDefinitions="*, Auto" BackgroundColor="{StaticResource PageBg}">
+        <!-- Gestos horizontais -->
+        <Grid.GestureRecognizers>
+            <SwipeGestureRecognizer Direction="Right" Swiped="OnSwipeToFeed" />
+            <SwipeGestureRecognizer Direction="Left" Swiped="OnSwipeToPublicar"/>
+        </Grid.GestureRecognizers>
 
         <ScrollView Grid.Row="0">
             <VerticalStackLayout Spacing="0">
@@ -27,7 +32,7 @@
                 <!-- ===== Cabeçalho ===== -->
                 <VerticalStackLayout BackgroundColor="{StaticResource Background}"
                                      Padding="24,48,24,16" Spacing="4">
-                    <Label Text="FISIOLINK ACADEMY"
+                    <Label Text="FLEXPHYSIO ACADEMY"
                            FontSize="13" FontAttributes="Bold" CharacterSpacing="2"
                            TextColor="{StaticResource Primary}" />
                     <Label Text="Cursos para Fisioterapeutas"

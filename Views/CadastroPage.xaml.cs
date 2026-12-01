@@ -34,11 +34,11 @@ public partial class CadastroPage : ContentPage
         }
 
         await DisplayAlert("Cadastro", "Conta criada com sucesso! Faça login para continuar.", "OK");
-        await Shell.Current.GoToAsync(nameof(MainPage));
+        await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
     }
 
     private async void OnVoltarParaLoginTapped(object sender, TappedEventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(MainPage));
+        await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
     }
 }
