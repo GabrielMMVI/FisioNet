@@ -5,6 +5,9 @@
 		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
 		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
 
+		<!-- Mínimo exigido pelo CommunityToolkit.Maui.MediaElement 8 -->
+		<MauiVersion>10.0.41</MauiVersion>
+
 		<!-- Runtime Identifiers -->
 		<RuntimeIdentifiers Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">win-x64;win-arm64</RuntimeIdentifiers>
 
@@ -45,10 +48,13 @@
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 		<Platforms>AnyCPU;x64</Platforms>
+
+		<!-- Projeto de vídeos (Node/Remotion): não faz parte do build do app -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);Resources/**/remotion/**</DefaultItemExcludes>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -67,11 +73,23 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+
+		<!-- Vídeos do feed, renderizados pelo projeto Remotion -->
+		<MauiAsset Include="Resources\Videos\remotion\out\contagem.mp4" LogicalName="contagem.mp4" />
+		<MauiAsset Include="Resources\Videos\remotion\out\agachamento.mp4" LogicalName="agachamento.mp4" />
+		<MauiAsset Include="Resources\Videos\remotion\out\alongamento-dorsal.mp4" LogicalName="alongamento-dorsal.mp4" />
+		<MauiAsset Include="Resources\Videos\remotion\out\mortal-para-tras.mp4" LogicalName="mortal-para-tras.mp4" />
+
+		<!-- Vídeos gravados -->
+		<MauiAsset Include="Resources\Videos\Pre_Pilates.mp4" LogicalName="Pre_Pilates.mp4" />
+		<MauiAsset Include="Resources\Videos\RollUp.mp4" LogicalName="RollUp.mp4" />
+		<MauiAsset Include="Resources\Videos\Rotacao_Eixo.mp4" LogicalName="Rotacao_Eixo.mp4" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="8.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>

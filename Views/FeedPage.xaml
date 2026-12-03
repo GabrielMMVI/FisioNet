@@ -15,26 +15,22 @@
         </Grid.GestureRecognizers>
 
         <!-- Container do Feed estilo TikTok -->
-        <CarouselView Grid.Row="0"
-                      ItemsSource="{Binding Posts}"
-                      VerticalScrollBarVisibility="Never"
-                      Loop="False">
-            <CarouselView.ItemsLayout>
-                <!-- Força o scroll vertical travando de 1 em 1 item -->
-                <LinearItemsLayout Orientation="Vertical"
-                                   SnapPointsType="MandatorySingle"
-                                   SnapPointsAlignment="Start" />
-            </CarouselView.ItemsLayout>
-
-            <CarouselView.ItemTemplate>
+        <!-- Um post por vez; depois do último volta para o primeiro -->
+        <controls:PaginadorVertical Grid.Row="0"
+                                    ItemsSource="{Binding Posts}"
+                                    ItemAtualMudou="OnPostAtualMudou">
                 <DataTemplate>
                     <!-- Grid interno do post. Todos os elementos aqui se sobrepõem. -->
-                    <Grid>
+                    <Grid BackgroundColor="#15493C">
                         <!-- 1. Mídia de Fundo (agora vem do Post) -->
                         <Image Source="{Binding MediaSource}"
                                Aspect="AspectFill" 
                                VerticalOptions="Fill" 
                                HorizontalOptions="Fill" />
+
+                        <!-- Posts de vídeo: o player cobre a imagem -->
+                        <controls:VideoFeed Arquivo="{Binding VideoSource}"
+                                            Ativo="{Binding Ativo}" />
 
                         <!-- 2. Gradiente escuro inferior para dar legibilidade ao texto -->
                         <BoxView VerticalOptions="End" HeightRequest="350">
@@ -160,8 +156,7 @@
                         </Grid>
                     </Grid>
                 </DataTemplate>
-            </CarouselView.ItemTemplate>
-        </CarouselView>
+        </controls:PaginadorVertical>
 
         <!-- Barra de navegação inferior (componente único: Controls/BottomNavBar) -->
         <controls:BottomNavBar Grid.Row="1" AbaAtual="Feed" />

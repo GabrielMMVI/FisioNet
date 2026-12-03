@@ -11,34 +11,81 @@ public partial class FeedPage : ContentPage
     {
         InitializeComponent();
 
-        Posts.Add(new Post
-        {
-            AuthorName = "Dra. Fernanda Lima",
-            AuthorSpecialty = "Fisioterapia Neurológica · CREFITO-2: 98312",
-            AuthorIsVerified = true,
-            MediaSource = "image_b79165.jpg",
-            Description = "Reabilitação motora pós-AVC: protocolo de 8 semanas com resultados mensuráveis em escala FIM.",
-            TagCid = "CID G82.5",
-            TagMethod = "Método Bobath",
-            LikesCount = "1.247",
-            SavesCount = "389"
-        });
+        AdicionarVideo("contagem.mp4", "Vídeo de teste: contagem de 1 até 10.", "Teste", "Contagem");
+        AdicionarVideo("agachamento.mp4", "Agachamento: 10 repetições.", "10 repetições", "Agachamento");
+        AdicionarVideo("alongamento-dorsal.mp4", "Alongamento dorsal: 10 repetições de cada lado.", "10 por lado", "Alongamento");
+        AdicionarVideo("mortal-para-tras.mp4", "Mortal para trás.", "1 repetição", "Acrobacia");
 
-        Posts.Add(new Post
-        {
-            AuthorName = "Dr. Ricardo Alves",
-            AuthorSpecialty = "Fisioterapia Ortopédica · CREFITO-3: 45210",
-            AuthorIsVerified = false,
-            MediaSource = "image_b79165.jpg",
-            Description = "Fortalecimento de manguito rotador: exercícios progressivos pós-cirurgia.",
-            TagCid = "CID M75.1",
-            TagMethod = "Cadeia Cinética Fechada",
-            LikesCount = "532",
-            SavesCount = "120"
-        });
+        AdicionarVideo("Pre_Pilates.mp4", "Pré-Pilates: exercícios de preparação.", "Pré-Pilates", "Pilates");
+        AdicionarVideo("RollUp.mp4", "Roll Up: mobilidade e controle da coluna.", "Roll Up", "Pilates");
+        AdicionarVideo("Rotacao_Eixo.mp4", "Rotação no eixo.", "Rotação", "Pilates");
 
         BindingContext = this;
     }
+
+    private void AdicionarVideo(string arquivo, string descricao, string tag, string metodo) => Posts.Add(new Post
+    {
+        AuthorName = "FlexPhysio",
+        AuthorSpecialty = "Vídeo de exemplo",
+        VideoSource = arquivo,
+        Description = descricao,
+        TagCid = tag,
+        TagMethod = metodo
+    });
+
+    // ---------- Reprodução: só o post visível toca, e apenas com o feed na tela ----------
+    private Post? _postAtual;
+    private bool _feedVisivel;
+    private Window? _janela;
+
+    private void OnPostAtualMudou(object? sender, object? item)
+    {
+        _postAtual = item as Post;
+        AtualizarReproducao();
+    }
+
+    private void AtualizarReproducao()
+    {
+        var atual = _postAtual ?? Posts.FirstOrDefault();
+        foreach (var post in Posts)
+            post.Ativo = _feedVisivel && post == atual;
+    }
+
+    private void DefinirVisivel(bool visivel)
+    {
+        _feedVisivel = visivel;
+        AtualizarReproducao();
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        // Pausa também quando o app vai para segundo plano
+        if (_janela is null && Window is not null)
+        {
+            _janela = Window;
+            _janela.Stopped += OnAppParou;
+            _janela.Resumed += OnAppVoltou;
+        }
+        DefinirVisivel(true);
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        if (_janela is not null)
+        {
+            _janela.Stopped -= OnAppParou;
+            _janela.Resumed -= OnAppVoltou;
+            _janela = null;
+        }
+        DefinirVisivel(false);
+    }
+
+    private void OnAppParou(object? sender, EventArgs e) => DefinirVisivel(false);
+    private void OnAppVoltou(object? sender, EventArgs e) => DefinirVisivel(true);
 
     private async void BtnProfilePage_Clicked(object? sender, SwipedEventArgs e)
     {

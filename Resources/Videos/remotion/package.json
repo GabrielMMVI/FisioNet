@@ -1,0 +1,23 @@
+{
+  "name": "flexphysio-videos",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Contagem out/contagem.mp4",
+    "render:agachamento": "remotion render Agachamento out/agachamento.mp4",
+    "render:alongamento": "remotion render AlongamentoDorsal out/alongamento-dorsal.mp4",
+    "render:mortal": "remotion render MortalParaTras out/mortal-para-tras.mp4",
+    "render:exercicios": "npm run render:agachamento && npm run render:alongamento && npm run render:mortal"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}
