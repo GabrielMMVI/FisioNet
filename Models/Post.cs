@@ -21,8 +21,28 @@ public class Post : INotifyPropertyChanged
     public string TagMethod { get; set; } = string.Empty;
 
     // Interações
-    public string LikesCount { get; set; } = "0";
     public string SavesCount { get; set; } = "0";
+
+    // Curtidas: o total mostrado é a contagem original mais a curtida do usuário, se houver.
+    // Descurtir apenas desfaz a curtida do usuário; a contagem original nunca é alterada.
+    public int CurtidasOriginais { get; set; }
+
+    private bool _curtido;
+    public bool Curtido
+    {
+        get => _curtido;
+        set
+        {
+            if (_curtido == value) return;
+            _curtido = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Curtido)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(LikesCount)));
+        }
+    }
+
+    public string LikesCount => (CurtidasOriginais + (Curtido ? 1 : 0)).ToString("N0", PtBr);
+
+    private static readonly System.Globalization.CultureInfo PtBr = new("pt-BR");
 
     // Post visível no feed no momento: só ele reproduz o vídeo
     private bool _ativo;

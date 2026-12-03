@@ -33,6 +33,21 @@ public partial class FeedPage : ContentPage
         TagMethod = metodo
     });
 
+    // ---------- Curtir: o primeiro toque soma 1, o segundo desfaz essa curtida ----------
+    private async void OnCurtirTocado(object? sender, TappedEventArgs e)
+    {
+        if (sender is not Layout botao || botao.BindingContext is not Post post) return;
+
+        post.Curtido = !post.Curtido;
+
+        // Pequeno "pulo" do coração ao curtir
+        if (post.Curtido && botao.Children.FirstOrDefault() is VisualElement coracao)
+        {
+            await coracao.ScaleToAsync(1.3, 90, Easing.CubicOut);
+            await coracao.ScaleToAsync(1.0, 110, Easing.CubicIn);
+        }
+    }
+
     // ---------- Reprodução: só o post visível toca, e apenas com o feed na tela ----------
     private Post? _postAtual;
     private bool _feedVisivel;
